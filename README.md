@@ -30,7 +30,7 @@ It combines **Deep Learning, Explainable AI, and Multi-Agent AI** to assist heal
 
 ## 🏗️ System Architecture
 
-          3D CTA Scan
+           3D CTA Scan
                |
                v
        Image Preprocessing
@@ -46,8 +46,8 @@ It combines **Deep Learning, Explainable AI, and Multi-Agent AI** to assist heal
                |
        +-------+--------+
        |                |
-  Evaluation       Measurement
-    Agent              Agent
+    Evaluation       Measurement
+     Agent              Agent
        |                |
        +-------+--------+
                |
@@ -60,66 +60,57 @@ It combines **Deep Learning, Explainable AI, and Multi-Agent AI** to assist heal
                v
       AI-Assisted Clinical
         Decision Support
+  
 
+## **📂 Dataset**
 
-## 📂 Dataset
+The project uses the **ImageTAAD (Task068_TAAD)** dataset, which contains 3D CT Angiography scans and expert-annotated segmentation masks for Type-A Aortic Dissection analysis.
 
-The project uses the **ImageTAAD (Task068_TAAD)** dataset, containing 3D CT Angiography scans and expert-annotated segmentation masks.
+- **Dataset Name** — ImageTAAD (Task068_TAAD).
+- **Imaging Modality** — Computed Tomography Angiography (CTA).
+- **Dataset Size** — Approximately 28 GB (compressed archive).
+- **File Format** — NIfTI (`.nii.gz`).
+- **Image Type** — 3D volumetric medical images.
+- **Input Dimensions** — Resized to 128 × 128 × 128 during preprocessing.
+- **Annotation** — Expert-annotated segmentation masks.
+- **Preprocessing** — Uses NiBabel and MONAI for image loading, resizing, normalization, and transformation.
+- **Dataset Purpose** — Training and evaluating medical image segmentation models for Type-A Aortic Dissection.
+- **Dataset Source** — [Download ImageTAAD Dataset](https://zenodo.org/records/14950156?utm_source=chatgpt.com).
 
-| Parameter - Description |
+## **🧠 Deep Learning Models**
 
-| Dataset - ImageTAAD |
-| Imaging Modality - CT Angiography (CTA) |
-| Archive Size - Approximately 28 GB |
-| File Format - .nii.gz (NIfTI) |
-| Image Type - 3D Medical Images |
-| Input Dimensions - 128 × 128 × 128 |
-| Annotation - Expert Segmentation Masks |
+The system implements and compares three deep learning architectures for 3D medical image segmentation to identify affected regions in CT Angiography scans.
 
-The dataset is preprocessed using NiBabel and MONAI before being passed to the segmentation models.
+- **3D U-Net** — The primary segmentation model uses an encoder-decoder architecture with skip connections to extract spatial features and generate accurate 3D segmentation masks.
+- **V-Net** — A volumetric convolutional neural network specifically designed for three-dimensional medical image segmentation.
+- **SegResNet** — A residual-based neural network that uses residual connections to improve feature extraction and segmentation performance.
+- **Model Comparison** — Compares all three architectures using Dice Score and Intersection over Union (IoU).
+- **Best Performing Model** — 3D U-Net achieved the highest segmentation performance in the experimental evaluation.
 
-[ImageTAAD Dataset](https://zenodo.org/records/14950156)
-
-## 🧠 Deep Learning Models
-
-### 3D U-Net
-
-The primary segmentation model uses an encoder-decoder architecture with skip connections to capture spatial relationships between CT slices and generate three-dimensional segmentation masks.
-
-### V-Net
-
-A volumetric convolutional neural network designed for 3D medical image segmentation.
-
-### SegResNet
-
-A residual neural network that uses residual connections to extract features and perform medical image segmentation.
-
+## **Evaluation Metrics**
 - **Dice Score:** Measures the overlap between predicted and ground-truth segmentation masks.
 - **IoU:** Measures the intersection of predicted and actual regions relative to their union.
 
-## 🤖 Multi-Agent AI Framework
+## **🤖 Multi-Agent AI Framework**
 
-The system uses specialized AI agents coordinated through a centralized controller.
+The system uses specialized AI agents coordinated through a centralized controller using LangGraph to automate medical image analysis and report generation.
 
-| Agent - Function |
+- **Controller Agent** — Manages and coordinates the overall workflow.
+- **Evaluation Agent** — Calculates segmentation performance using Dice Score and IoU.
+- **Measurement Agent** — Extracts anatomical measurements such as volume, dimensions, and centroid.
+- **LLM Agent** — Generates structured medical reports using Llama 3.2.
+- **Recommendation Agent** — Provides AI-assisted clinical recommendations for professional review.
+- **Question Agent** — Answers user questions about segmentation results, anatomical measurements, and generated reports.
 
-| Controller Agent - Manages the overall workflow |
-| Evaluation Agent - Calculates segmentation performance metrics |
-| Measurement Agent - Extracts anatomical measurements |
-| LLM Agent - Generates structured medical reports |
-| Recommendation Agent - Provides AI-assisted clinical recommendations |
-| Question Agent - Answers questions about analysis results |
+## **🛠️ Technology Stack**
 
-## 🛠️ Technology Stack
-
-| Category - Technology |
-
-| Programming Language - Python |
-| Deep Learning - PyTorch |
-| Medical Image Processing - MONAI, NiBabel |
-| Numerical Processing - NumPy |
-| Segmentation - 3D U-Net, V-Net, SegResNet |
-| Agent Orchestration - LangGraph |
-| Large Language Model - Llama 3.2 |
-| Explainable AI - Grad-CAM |
-| Visualization - Matplotlib |
+- **Programming Language** — Python.
+- **Deep Learning Framework** — PyTorch.
+- **Medical Image Processing** — MONAI and NiBabel.
+- **Numerical Processing** — NumPy.
+- **Segmentation Models** — 3D U-Net, V-Net, and SegResNet.
+- **Agent Orchestration** — LangGraph.
+- **Large Language Model (LLM)** — Llama 3.2.
+- **Explainable AI (XAI)** — Grad-CAM.
+- **Visualization** — Matplotlib.
+- **Performance Evaluation** — Dice Score and Intersection over Union (IoU).
