@@ -87,7 +87,7 @@ The system implements and compares three deep learning architectures for 3D medi
 - **Model Comparison** — Compares all three architectures using Dice Score and Intersection over Union (IoU).
 - **Best Performing Model** — 3D U-Net achieved the highest segmentation performance in the experimental evaluation.
 
-## **Evaluation Metrics**
+## **📊 Evaluation Metrics**
 - **Dice Score:** Measures the overlap between predicted and ground-truth segmentation masks.
 - **IoU:** Measures the intersection of predicted and actual regions relative to their union.
 
