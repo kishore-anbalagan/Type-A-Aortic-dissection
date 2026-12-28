@@ -1,4 +1,4 @@
-# A Multi-Agent AI Framework for Type A Aortic Dissection
+# A Multi-Agent AI Framework for Segmentation and Decision Support in Type A Aortic Dissection
 
 ## 📌 Overview
 
