@@ -75,7 +75,7 @@ The project uses the **ImageTAAD (Task068_TAAD)** dataset, which contains 3D CT 
 - **Annotation** — Expert-annotated segmentation masks.
 - **Preprocessing** — Uses NiBabel and MONAI for image loading, resizing, normalization, and transformation.
 - **Dataset Purpose** — Training and evaluating medical image segmentation models for Type-A Aortic Dissection.
-- **Dataset Source** — [Download ImageTAAD Dataset](https://zenodo.org/records/14950156?utm_source=chatgpt.com).
+- **Dataset Source** — [Download ImageTAAD Dataset](https://www.kaggle.com/datasets/xiaoweixumedicalai/imagetaad).
 
 ## **🧠 Deep Learning Models**
 
